@@ -81,7 +81,7 @@ M5a & M3 $+$ error component $\sigma_{pc}\xi_n$ on PT, car & 11 & $-3502.62$ & L
 \hd{Lessons.}(i) With the log term, the linear time parameters change meaning, and the VOT depends on trip length.
 (ii) Only the \{PT, car\} correlation is supported: the Active nest and the cross-nesting collapse to their bounds.
 (iii) The error component alone fails. It is not a specification error: on choices simulated from our NL, it recovers $\sigma=1.77$ and the NL fit. On our data, $\mu_m$ also absorbs \emph{heterogeneity in time sensitivity}, which the random time coefficient captures directly. With it, $\sigma_{pc}$ becomes significant.
-(iv) A random cost coefficient (normal or lognormal) has zero variance. A lognormal time coefficient fits much worse (LR $\approx$ 12 vs 46).
+(iv) A normal random cost coefficient has zero variance; a lognormal one improves the fit far less (LR $\approx$ 10 vs 45 for random time). A lognormal time coefficient fits much worse (LR $\approx$ 12 vs 46).
 
 % ---------- 3 ----------
 \sect{3}{Final model (Model 5): logit kernel with error component and random time coefficient}
@@ -203,13 +203,13 @@ Car   & $\mathbf{-0.077}$ & 0.094 & 2131.3 \\
 \end{minipage}
 
 \vspace{3pt}
-\hd{Reducing car use.}S1 is far more effective ($-9.4\%$ of car trips vs $-1.8\%$). \pounds1.5 is +82\% of the mean car cost, while the fare cut is only \pounds0.34 per trip on average (zero for 22\% of trips) and acts on car only indirectly. Without IIA, 78\% of the new PT users in S2 come from car (proportional substitution: 69\%).
+\hd{Reducing car use.}S1 is far more effective ($-9.4\%$ of car trips vs $-1.8\%$). \pounds1.5 is +82\% of the mean car cost, while the fare cut is only \pounds0.34 per trip on average (zero for 22\% of trips) and acts on car only indirectly. In S2, 78\% of the new PT users come from car (proportional substitution: 69\%).
 
 \hd{Revenue}($\sum_n w_nP_{PT,n}\,\text{fare}_n$, 5000 weighted trips). S1 gives the highest revenue and is the only scenario above the baseline: fares are unchanged and PT trips increase by 7.3\%. In S2 PT demand is inelastic ($E=-0.13$): $-20\%$ fare and only $+2.6\%$ trips, so revenue $\approx 0.8\times1.026$ of the baseline.
 
 \hd{Value of time}($\partial U/\partial T\,/\,\partial U/\partial C$, weighted mean). Car \pounds66.6/h (CI [49, 86], median \pounds56/h), PT \pounds34.3/h (CI [26, 45], median \pounds28/h). Car $>$ PT, consistent with $\delta_{PT}>0$. The values are high because of the log term: car trips under 15 min (63\% of car trips) have \pounds92/h, while trips over 30 min have \pounds25--30/h (car) and \pounds15--20/h (PT). It is a marginal value, so the median is more representative.
 
-\hd{Elasticities}($E_i=\sum_n w_nP_{in}E_{in}/\sum_n w_nP_{in}$, normalization factor $\sum_n w_nP_{in}$; checked by finite differences). Both demands are very inelastic. Car cost matters only for expensive trips (disaggregate median $-0.04$, 5\% below $-2.3$: congestion charge). The cross elasticities are positive and differ across alternatives (car cost: PT 0.075 vs walk 0.017), which reflects the PT--car correlation and the heterogeneity in time sensitivity. The high cycle values come from its tiny demand.
+\hd{Elasticities}($E_i=\sum_n w_nP_{in}E_{in}/\sum_n w_nP_{in}$, normalization factor $\sum_n w_nP_{in}$; checked by finite differences). Both demands are very inelastic. Car cost matters only for expensive trips (disaggregate median $-0.04$, 5\% below $-2.3$: congestion charge). The cross elasticities are positive and differ across alternatives (car cost: PT 0.075 vs walk 0.017). The high cycle values come from its tiny demand.
 
 % ---------- 6 ----------
 \sect{6}{What we would do differently}
