@@ -1,0 +1,222 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,top=1.4cm,bottom=1.4cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+
+\pagestyle{empty}\flushbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\newcommand{\sect}[2]{\par\vspace{6pt plus 2pt}{\large\bfseries #1\hspace{8pt}#2}\par\vspace{3pt}}
+\newcommand{\hd}[1]{\textbf{#1}\hspace{3pt}}
+\newcommand{\keep}{}
+\newcommand{\thead}[1]{\textbf{#1}}
+\newenvironment{tight}{\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}{\end{itemize}}
+\newcommand{\ind}{\mathbf{1}}
+
+\begin{document}
+
+% ---------- title ----------
+\begin{center}
+{\Large\bfseries Mode choice in London: from logit to an error-component mixture}\\[4pt]
+Group 25 \quad -- \quad Marco Valerio Marmo,  Yunxin Huang, Doran Pamukçu\\[2pt]
+{\small Mathematical Modeling of Behavior 2026--2027 \quad$\cdot$\quad LPMC data, 5000 trips}
+\end{center}
+\vspace{-4pt}
+
+% ---------- 1 ----------
+\sect{1}{Data and difficulties}
+\begin{minipage}[t]{0.25\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\thead{Mode} & \thead{Trips} & \thead{Share} \\
+\midrule
+Walk  & 884  & 17.7\% \\
+Cycle & 76   & 1.5\% \\
+PT    & 1813 & 36.3\% \\
+Car   & 2227 & 44.5\% \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Observed choices}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.72\textwidth}\vspace{0pt}
+\begin{tight}
+\item \textbf{95\% of the trips are made by women} (4750/5000). Gender effects are not identifiable: female$\times$ASCs gives LR\,=\,5.17 (3 df, $p=0.16$), female$\times$time gives LR\,=\,0.08. Here ``not rejected'' means the sample cannot tell. The 250 men also receive very large weights in Sec.~4.
+\item \textbf{Only 76 cyclists:} $\delta_{cycle}$ is never significant, and a walk--cycle nest is not identified.
+\item \textbf{Weak cost signal:} 22\% of PT fares are zero (passes), and car costs are tiny for short trips (median \pounds0.55).
+\item \textbf{Car ownership} (68\% of trips; car share 61\% with a car vs 9\% without) is very informative but partly endogenous (self-selection).
+\end{tight}
+\end{minipage}
+
+% ---------- 2 ----------
+\sect{2}{Modelling process, Model 0 to Model 5}
+{\small
+\begin{tabularx}{\linewidth}{@{}l X r r l l@{}}
+\toprule
+\thead{Model} & \thead{Specification} & \thead{$K$} & \thead{Final LL} & \thead{Test} & \thead{Outcome} \\
+\midrule
+M0 & ASCs (walk = reference), generic time and cost & 5 & $-4447.96$ & -- & $\bar\rho^2=0.358$, VOT \pounds23.6/h \\
+M1 & Mode-specific time $\beta_{time}+\delta_i$ (car = reference) & 8 & $-4107.34$ & LR 681.2, 3 df & kept \\
+M2A & $+$ has\_car $\times$ car ASC & 9 & $-3536.18$ & LR 1142.3, 1 df & kept (BIC 7149.0) \\
+M2B & $+$ has\_car $\times$ car time (instead of 2A) & 9 & $-3685.05$ & LR 844.6, 1 df & BIC 7446.8, rejected \\
+M3 & $+\,\beta_{log}\ln T_{in}$ (generic), linear term kept & 10 & $-3502.82$ & LR 66.7, 1 df & kept \\
+M4A & NL, one nest \{PT, car\}; walk and cycle alone & 11 & $-3484.66$ & LR 36.3, 1 df & best GEV, $\mu_m=1.60$ \\
+M4 alt. & NL two nests (+\{walk, cycle\}) / CNL (PT in both) & 12/13 & $-3484.66$ & LR 0 & $\mu_{act}\!\to\!1$, $\alpha_{PT}\!\to\!0$ \\
+M5a & M3 $+$ error component $\sigma_{pc}\xi_n$ on PT, car & 11 & $-3502.62$ & LR 0.40, 1 df & not significant \\
+\textbf{M5} & \textbf{M5a $+$ random time coefficient $s_{time}\eta_n$} & \textbf{12} & $\mathbf{-3479.81}$ & LR 46.0, 2 df & \textbf{final} (AIC, BIC $<$ NL) \\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Tested specifications. ``kept'' = new Model$_\text{pref}$. Tests are against the previous Model$_\text{pref}$ (M5 and M5a against M3).}}
+
+\hd{Tests.}LR tests between nested models, $LR=-2(LL_r-LL_u)\sim\chi^2_{K_u-K_r}$ at 5\%. BIC for the non-nested pairs (2A vs 2B; M5 vs NL: 7061.8 vs 7063.0). Nest scales are tested against $\mu=1$ ($t=4.2$ for $\mu_m$). A test at a bound ($\mu=1$, $\alpha=0$) is conservative.
+
+\hd{Lessons.}(i) With the log term, the linear time parameters change meaning, and the VOT depends on trip length.
+(ii) Only the \{PT, car\} correlation is supported: the Active nest and the cross-nesting collapse to their bounds.
+(iii) The error component alone fails. It is not a specification error: on choices simulated from our NL, it recovers $\sigma=1.77$ and the NL fit. On our data, $\mu_m$ also absorbs \emph{heterogeneity in time sensitivity}, which the random time coefficient captures directly. With it, $\sigma_{pc}$ becomes significant.
+(iv) A random cost coefficient (normal or lognormal) has zero variance. A lognormal time coefficient fits much worse (LR $\approx$ 12 vs 46).
+
+% ---------- 3 ----------
+\sect{3}{Final model (Model 5): logit kernel with error component and random time coefficient}
+{\centering\small
+$U_{in}=ASC_i+(\beta_{time}+s_{time}\eta_n+\delta_i)\,T_{in}+\beta_{log}\ln T_{in}+\beta_{cost}C_{in}
++\beta_{own}\,\text{has\_car}_n\ind[i{=}\text{car}]+\sigma_{pc}\,\xi_n\ind[i\in\{\text{PT},\text{car}\}]+\varepsilon_{in}$\\[1pt]
+$\xi_n,\eta_n\sim N(0,1)$ independent, drawn once per traveller; $\varepsilon_{in}$ i.i.d.\ EV; $ASC_{walk}=\delta_{car}=0$; no cost for walk and cycle.\par}
+
+\vspace{3pt}
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}lrr@{\hspace{12pt}}lrr@{}}
+\toprule
+\thead{Param.} & \thead{Value} & \thead{$t$} & \thead{Param.} & \thead{Value} & \thead{$t$} \\
+\midrule
+$ASC_{cycle}$ & $-6.95$ & $-18.2$ & $\beta_{time}$ & $-3.78$ & $-5.0$ \\
+$ASC_{PT}$ & $-3.25$ & $-15.4$ & $\delta_{walk}$ & $-4.96$ & $-7.0$ \\
+$ASC_{car}$ & $-6.02$ & $-17.4$ & $\delta_{cycle}$ & $-0.66$ & $-0.9$ \\
+$\beta_{own}$ & $3.07$ & $23.0$ & $\delta_{PT}$ & $1.88$ & $5.5$ \\
+$\beta_{cost}$ & $-0.202$ & $-9.8$ & $\beta_{log}$ & $-1.43$ & $-6.4$ \\
+$|\sigma_{pc}|$ & $0.78$ & $2.7$ & $|s_{time}|$ & $3.40$ & $9.0$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{1pt}{\centering\footnotesize $LL_0=-6931.47$, $LL=-3479.81$, $\bar\rho^2=0.496$, 2000 draws.\\ Exact integration: $LL=-3479.01$, $|\sigma_{pc}|=0.82$, $|s_{time}|=3.32$.}
+\captionof{table}{Model 5 estimates}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  alt/.style={draw,thick,rounded corners=3pt,minimum width=1.3cm,minimum height=0.55cm,fill=gray!10},
+  rnd/.style={draw,fill=white,rounded corners=8pt,inner sep=3pt}]
+\node[alt] (w) at (0,0) {Walk};
+\node[alt] (c) at (1.75,0) {Cycle};
+\node[alt] (p) at (3.5,0) {PT};
+\node[alt] (k) at (5.25,0) {Car};
+\node[rnd] (xi) at (4.375,1.25) {$\sigma_{pc}\,\xi_n$ \;\scriptsize(PT--car correlation)};
+\draw[very thick] (xi) -- (p.north); \draw[very thick] (xi) -- (k.north);
+\node[rnd,dashed] (eta) at (2.625,-1.25) {$s_{time}\,\eta_n\,T_{in}$ \;\scriptsize(taste heterogeneity, all modes)};
+\foreach \a in {w,c,p,k} \draw[dashed] (eta) -- (\a.south);
+\node[font=\scriptsize,gray,anchor=west] at (-0.65,1.25) {Mixture of logits};
+\end{tikzpicture}
+\captionof{figure}{Structure of the random terms}
+\end{minipage}
+
+\vspace{2pt}
+\hd{Interpretation.}All signs are as expected. Time hurts, with \emph{diminishing} marginal disutility ($\beta_{log}<0$). A PT minute is less onerous than a car minute ($\delta_{PT}>0$: passengers can read or rest), and walking time is the most onerous. Car ownership is worth $\beta_{own}/|\beta_{cost}|\approx$ \pounds15 per trip.
+The \textbf{error component} gives PT and car a common unobserved factor (a taste for motorized travel, purpose, luggage): $\mathrm{Cov}(U_{PT},U_{car})=\sigma_{pc}^2+s_{time}^2T_{PT}T_{car}$, i.e.\ a correlation of 0.44 at the median times (constant 0.61 in the NL). The \textbf{random time coefficient} captures taste heterogeneity: the VOT has a standard deviation of \pounds16.8/h across travellers.
+
+\hd{Weak points.}$\sigma_{pc}$ is significant by its $t$-test ($p=0.008$) but not by the LR test with exact integration ($p=0.11$). We keep it because it reproduces the M4 nest, as required. With the normal coefficient, 1\% (car) to 6\% (PT) of travellers have a positive marginal utility of time. $\beta_{own}$ may be partly endogenous.
+
+% ---------- 4 ----------
+\sect{4}{Market shares (stratified sample)}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\thead{Stratum} & & \thead{$S_g$} & \thead{$w_g$} \\
+\midrule
+S1 & female, $\le$ 42 & 2413 & 0.68 \\
+S2 & female, $\ge$ 43 & 2337 & 0.38 \\
+S3 & male, $\le$ 42 & 132 & 12.79 \\
+S4 & male, $\ge$ 43 & 118 & 6.74 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Strata, $w_g=\frac{N_g/N}{S_g/S}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+\thead{Mode} & \thead{Observed} & \thead{Predicted} & \thead{95\% CI} \\
+\midrule
+Walk  & 19.35\% & 17.38\% & [16.72, 18.10] \\
+Cycle & 1.07\%  & 1.55\%  & [1.25, 1.94] \\
+PT    & 38.45\% & 38.44\% & [37.48, 39.18] \\
+Car   & 41.13\% & 42.63\% & [41.69, 43.71] \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Weighted market shares (Model 5)}
+\end{minipage}
+
+\vspace{2pt}
+The 95\% CIs come from 200 draws of $\hat\beta$ from its asymptotic normal distribution (robust covariance), each simulated with the same draws. The ranking is plausible for London: car and PT dominate, and cycling is marginal. \emph{Unweighted}, the predicted shares reproduce the observed ones (car 44.57\% vs 44.54\%, effect of the ASCs). \emph{Weighted}, PT matches, but car (+1.5 pt) and cycle are over-predicted and walk is under-predicted. 
+
+\hd{Why the weighted shares differ.}The model has no age or gender variable, so it misses the stratum shares (S2 car 52.2\% observed vs 49.2\% predicted; S4 PT 27.1\% vs 33.9\%). The men's strata, with only 250 observations, get half of the total weight, and the CI ignores the large sampling error of the observed weighted shares.
+
+% ---------- 5 ----------
+\sect{5}{Policy scenarios, revenue, value of time and elasticities}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \thead{Baseline} & \thead{S1: car +\pounds1.5} & \thead{S2: PT $-20\%$} \\
+\midrule
+Walk  & 17.38\% & 18.42\% \;(+1.03) & 17.21\% \;($-0.17$) \\
+Cycle & 1.55\%  & 1.70\% \;(+0.15)  & 1.51\% \;($-0.04$) \\
+PT    & 38.44\% & 41.24\% \;(+2.80) & 39.44\% \;(+1.00) \\
+Car & 42.63\% & \textbf{38.64\%} \;($-3.99$) & 41.84\% \;($-0.78$) \\
+\midrule
+PT revenue & \pounds4442 & \textbf{\pounds4742} \;(+6.7\%) & \pounds3671 \;($-17.4\%$) \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Weighted shares (change in pt) and PT revenue}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\thead{Demand} & \thead{Car cost} & \thead{PT cost} & \thead{Norm.} \\
+\midrule
+Walk  & 0.017 & 0.048 & 869.2 \\
+Cycle & 0.061 & 0.161 & 77.5 \\
+PT    & 0.075 & $\mathbf{-0.132}$ & 1921.9 \\
+Car   & $\mathbf{-0.077}$ & 0.094 & 2131.3 \\
+\bottomrule
+\end{tabular}
+\captionof{table}{Aggregate elasticities}
+\end{minipage}
+
+\vspace{3pt}
+\hd{Reducing car use.}S1 is far more effective ($-9.4\%$ of car trips vs $-1.8\%$). \pounds1.5 is +82\% of the mean car cost, while the fare cut is only \pounds0.34 per trip on average (zero for 22\% of trips) and acts on car only indirectly. Without IIA, 78\% of the new PT users in S2 come from car (proportional substitution: 69\%).
+
+\hd{Revenue}($\sum_n w_nP_{PT,n}\,\text{fare}_n$, 5000 weighted trips). S1 gives the highest revenue and is the only scenario above the baseline: fares are unchanged and PT trips increase by 7.3\%. In S2 PT demand is inelastic ($E=-0.13$): $-20\%$ fare and only $+2.6\%$ trips, so revenue $\approx 0.8\times1.026$ of the baseline.
+
+\hd{Value of time}($\partial U/\partial T\,/\,\partial U/\partial C$, weighted mean). Car \pounds66.6/h (CI [49, 86], median \pounds56/h), PT \pounds34.3/h (CI [26, 45], median \pounds28/h). Car $>$ PT, consistent with $\delta_{PT}>0$. The values are high because of the log term: car trips under 15 min (63\% of car trips) have \pounds92/h, while trips over 30 min have \pounds25--30/h (car) and \pounds15--20/h (PT). It is a marginal value, so the median is more representative.
+
+\hd{Elasticities}($E_i=\sum_n w_nP_{in}E_{in}/\sum_n w_nP_{in}$, normalization factor $\sum_n w_nP_{in}$; checked by finite differences). Both demands are very inelastic. Car cost matters only for expensive trips (disaggregate median $-0.04$, 5\% below $-2.3$: congestion charge). The cross elasticities are positive and differ across alternatives (car cost: PT 0.075 vs walk 0.017), which reflects the PT--car correlation and the heterogeneity in time sensitivity. The high cycle values come from its tiny demand.
+
+% ---------- 6 ----------
+\sect{6}{What we would do differently}
+\begin{tight}
+\item Add age effects (the strata variable that varies in our sample) or estimate with WESML weights, to reproduce the weighted shares.
+\item Use a sign-preserving distribution for the time coefficient and Halton draws (pseudo-random draws slightly underestimate the standard deviations).
+\item Model car ownership jointly with mode choice, or interpret $\beta_{own}$ only as a correlation.
+\end{tight}
+
+\end{document}
